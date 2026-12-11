@@ -10,8 +10,3 @@ Route::get('/', function () {
 Route::get('/saludo/{nombre?}', function ($nombre = "") {
     return "Hola saludo " . $nombre;
 });
-
-Route::get('producto/{id}', [
-    ProductController::class,
-    'showProduct'
-]);
