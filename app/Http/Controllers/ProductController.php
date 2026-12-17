@@ -16,15 +16,15 @@ class ProductController extends Controller
     public function showProduct(Request $request)
     {
         $products = Product::query();
-        if ($request->has('name')) {
-            $products->where('name', $request->query('name'));
-        }
-        if ($request->has('stock')) {
-            $products->where('stock', $request->query('stock'));
-        }
-        return $products->get(['*']);
+        $products->when($request->has('name'), function ($query) use ($request) { // primer parametro es una la condcion, la segunfa es funcion anonima
+            $query->where('name', $request->query('name'));
+        });
+        $products->when($request->has('stock'), function ($query) use ($request) {
+            $query->where('stock', $request->query('stock'));
+        });
+        return $products->get(['*']); // si trae filtros ejecuta la petcion con los filtros si no tiene filtros ejecuta un select *
     }
-    public function deleteProduct($id)
+    public function deleteProduct(int $id)
     {
         $producto = Product::query()->findOrFail($id);
         $producto->delete();
@@ -37,7 +37,7 @@ class ProductController extends Controller
         return response()->json($producto, 201);
     }
 
-    public function updateProduct($id, StoreProductRequest $request)
+    public function updateProduct(int $id, StoreProductRequest $request)
     {
         $producto = Product::query()->findOrFail($id);
         $data = $request->validated();
@@ -45,7 +45,7 @@ class ProductController extends Controller
         return response()->json($producto, 200);
     }
 
-    public function updatePatchProduct($id, UpdateProductRequest $request)
+    public function updatePatchProduct(int $id, UpdateProductRequest $request)
     {
         $producto = Product::query()->findOrFail($id);
         $data = $request->validated();
