@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ShowProductRequest;
 use App\Http\Requests\StoreProductRequest;
 use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
@@ -9,8 +10,9 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function showProduct(Request $request)
+    public function showProduct(ShowProductRequest $request)
     {
+        $per_page = $request->query("per_page", 10); // si no viene el perpage en la url se le asigna un 10 como predeterminado
         $products = Product::query();
         $products->when($request->has('name'), function ($query) use ($request) { // primer parametro es una la condcion, la segunfa es funcion anonima
             $query->where('name', $request->query('name'));
@@ -18,7 +20,8 @@ class ProductController extends Controller
         $products->when($request->has('stock'), function ($query) use ($request) {
             $query->where('stock', $request->query('stock'));
         });
-        return $products->get(['*']); // si trae filtros ejecuta la petcion con los filtros si no tiene filtros ejecuta un select *
+
+        return $products->paginate($per_page); // si trae filtros ejecuta la petcion con los filtros si no tiene filtros ejecuta un select *
     }
     public function deleteProduct(int $id)
     {
