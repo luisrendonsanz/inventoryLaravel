@@ -9,10 +9,6 @@ use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    //
-
-
-    //usando if sin when
     public function showProduct(Request $request)
     {
         $products = Product::query();
