@@ -24,8 +24,10 @@ class ShowProductRequest extends FormRequest
     {
         return [
             "per_page" => "sometimes|integer|min:1|max:100",
-            "sort_by" => "sometimes |in:id,name,price,stock",
-            "sort_direction" => "sometimes | in:asc,desc"
+            "sort_by" => "sometimes|in:id,name,price,stock",
+            "sort_direction" => "sometimes|in:asc,desc",
+            "name" => "sometimes|string|max:50",
+            "stock" => "sometimes|integer|min:0"
         ];
     }
 }
